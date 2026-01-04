@@ -127,6 +127,11 @@ Este proyecto está configurado para CI/CD con **Google Cloud Run**.
 * **API / Swagger:** `https://minera-backend-559508652839.us-central1.run.app/swagger-ui/index.html#`
 * **Frontend:** `https://maintenance-dev-43f4b.web.app/`
 
+Credenciales:
+
+* Usuario: `demo-32`
+* Contraseña: `demo-23`
+
 ---
 
 ## Tecnologías Utilizadas
