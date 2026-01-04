@@ -1,0 +1,20 @@
+# --- Backend (Java) ---
+backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+
+# --- Frontend (Angular) ---
+minera-frontend/node_modules/
+minera-frontend/.angular/
+minera-frontend/dist/
+
+# --- Scripts (Python) ---
+scripts/venv/
+scripts/__pycache__/
+*.pyc
+
+# --- IDEs y Sistema ---
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,118 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm">
+  <div class="container-fluid">
+    <span class="navbar-brand mb-0 h1">
+      Minera Dashboard <small class="text-muted fs-6">| Monitoreo en Tiempo Real</small>
+    </span>
+    <button class="btn btn-outline-danger btn-sm" (click)="logout()">Cerrar Sesión</button>
+  </div>
+</nav>
+
+<div class="container pb-5">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold text-secondary">Resumen de Operaciones</h2>
+      <p class="text-muted">Vista general de producción y rendimiento.</p>
+    </div>
+    <button class="btn btn-primary btn-lg shadow" routerLink="/create">
+      <i class="bi bi-plus-circle"></i> + Nuevo Registro
+    </button>
+  </div>
+
+  <div class="row mb-4">
+
+    <div class="col-lg-8 mb-4 mb-lg-0">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-header bg-white border-bottom-0 pt-3">
+          <h5 class="card-title fw-bold text-primary">Producción Total por Zona</h5>
+        </div>
+        <div class="card-body">
+
+          <div class="chart-container">
+
+            <div *ngIf="!isChartReady" class="d-flex justify-content-center align-items-center h-100">
+              <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Cargando datos...</span>
+              </div>
+            </div>
+
+            <canvas *ngIf="isChartReady"
+                    baseChart
+                    [data]="barChartData"
+                    [options]="barChartOptions"
+                    [type]="barChartType">
+            </canvas>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-header bg-success text-white">
+          <h5 class="card-title mb-0">🏆 Top Operadores</h5>
+        </div>
+        <div class="list-group list-group-flush">
+          <div *ngFor="let op of topOperators; let i = index"
+               class="list-group-item d-flex justify-content-between align-items-center px-3 py-3">
+            <div class="d-flex align-items-center">
+              <span class="badge rounded-pill bg-secondary me-2">{{ i + 1 }}</span>
+              <span class="fw-bold text-dark">{{ op.operatorName }}</span>
+            </div>
+            <span class="badge bg-primary rounded-pill">{{ op.totalTons | number:'1.0-0' }} Ton</span>
+          </div>
+
+          <div *ngIf="topOperators.length === 0" class="p-3 text-center text-muted">
+            <small>Cargando ranking...</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3">
+      <h5 class="fw-bold mb-0">Últimos Registros Detallados</h5>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0 align-middle">
+          <thead class="table-light">
+          <tr>
+            <th scope="col" class="ps-4">Fecha</th>
+            <th scope="col">Turno</th>
+            <th scope="col">Equipo</th>
+            <th scope="col">Operador</th>
+            <th scope="col">Zona</th>
+            <th scope="col" class="text-end pe-4">Toneladas</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let item of productionList">
+            <td class="ps-4">{{ item.date | date:'dd/MM/yyyy' }}</td>
+            <td>
+                <span [class]="item.shift === 'Día' ? 'badge bg-warning text-dark' : 'badge bg-dark'">
+                  {{ item.shift }}
+                </span>
+            </td>
+            <td class="text-muted">{{ item.equipmentId }}</td>
+            <td class="fw-semibold">{{ item.operatorName }}</td>
+            <td>{{ item.zone }}</td>
+            <td class="text-end pe-4 fw-bold text-primary">
+              {{ item.extractedTons | number:'1.2-2' }}
+            </td>
+          </tr>
+          <tr *ngIf="productionList.length === 0">
+            <td colspan="6" class="text-center py-4 text-muted">
+              No se encontraron registros recientes.
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
